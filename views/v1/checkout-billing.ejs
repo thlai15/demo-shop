@@ -1,0 +1,85 @@
+<%- include('layout-top') %>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/cart">Cart</a> &rsaquo; <span>Billing Address</span>
+  </div>
+
+  <h1 class="section-title">Billing Address</h1>
+
+  <div class="checkout-steps">
+    <div class="checkout-step done">1. Sign In</div>
+    <div class="checkout-step active">2. Billing</div>
+    <div class="checkout-step">3. Shipping</div>
+    <div class="checkout-step">4. Shipping Method</div>
+    <div class="checkout-step">5. Payment</div>
+  </div>
+
+  <div class="checkout-layout">
+    <div class="checkout-card">
+      <h2>Enter Your Billing Address</h2>
+      <form action="/checkout/billing" method="post">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="email">Email Address</label>
+            <input id="email" name="email" type="email" class="form-input" placeholder="your@email.com" value="<%= data.email || '' %>" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="firstName">First Name</label>
+            <input id="firstName" name="firstName" type="text" class="form-input" placeholder="John" value="<%= data.firstName || '' %>" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lastName">Last Name</label>
+            <input id="lastName" name="lastName" type="text" class="form-input" placeholder="Smith" value="<%= data.lastName || '' %>" required>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" class="form-input" placeholder="+1 555 000 0000" value="<%= data.phone || '' %>">
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="country">Country</label>
+            <select id="country" name="country" class="form-select" required>
+              <option value="">-- Select country --</option>
+              <option value="US" <%= (data.country === 'US') ? 'selected' : '' %>>United States</option>
+              <option value="CA" <%= (data.country === 'CA') ? 'selected' : '' %>>Canada</option>
+              <option value="GB" <%= (data.country === 'GB') ? 'selected' : '' %>>United Kingdom</option>
+              <option value="AU" <%= (data.country === 'AU') ? 'selected' : '' %>>Australia</option>
+              <option value="DE" <%= (data.country === 'DE') ? 'selected' : '' %>>Germany</option>
+              <option value="FR" <%= (data.country === 'FR') ? 'selected' : '' %>>France</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="address">Street Address</label>
+            <input id="address" name="address" type="text" class="form-input" placeholder="123 Main Street" value="<%= data.address || '' %>" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="city">City</label>
+            <input id="city" name="city" type="text" class="form-input" placeholder="New York" value="<%= data.city || '' %>" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="state">State / Province</label>
+            <input id="state" name="state" type="text" class="form-input" placeholder="NY" value="<%= data.state || '' %>">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="zip">ZIP / Postal Code</label>
+            <input id="zip" name="zip" type="text" class="form-input" placeholder="10001" value="<%= data.zip || '' %>" required>
+          </div>
+        </div>
+        <div class="form-actions">
+          <a href="/cart" class="btn btn-outline">Back to Cart</a>
+          <input type="submit" class="btn btn-primary" value="Continue to Shipping Address">
+        </div>
+      </form>
+    </div>
+
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <p style="font-size:.85rem;color:#6B7280">Your items are saved in your cart.</p>
+      <div style="margin-top:12px">
+        <a href="/cart" style="font-size:.85rem">Edit cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('layout-bottom') %>

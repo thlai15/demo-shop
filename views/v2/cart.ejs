@@ -1,0 +1,83 @@
+<%- include('layout-top') %>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="/">Home</a> &rsaquo; <span>Shopping Cart</span>
+  </div>
+
+  <h1 class="section-title">Shopping Cart</h1>
+
+  <% if (items.length === 0) { %>
+  <div class="empty-state">
+    <h2>Your cart is empty</h2>
+    <p><a href="/search">Continue shopping</a> to add items.</p>
+  </div>
+  <% } else { %>
+
+  <div class="cart-layout">
+    <div>
+      <form action="/cart/update" method="post">
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% items.forEach(item => { %>
+            <tr>
+              <td>
+                <a class="cart-item-name" href="/product/<%= item.id %>"><%= item.name %></a><br>
+                <span style="font-size:.82rem;color:#6B7280"><%= item.category %></span>
+              </td>
+              <td class="cart-item-price">$<%= item.price.toFixed(2) %></td>
+              <td>
+                <input type="number" name="quantities[<%= item.id %>]" class="qty-input" value="<%= item.quantity %>" min="0" max="10">
+              </td>
+              <td class="cart-item-total">$<%= item.lineTotal.toFixed(2) %></td>
+              <td>
+                <form action="/cart/remove" method="post" style="display:inline">
+                  <input type="hidden" name="productId" value="<%= item.id %>">
+                  <button type="submit" class="cart-remove-btn" title="Remove">&#10005;</button>
+                </form>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <div style="margin-top:12px; display:flex; gap:12px; justify-content:flex-end">
+          <button type="submit" class="btn-update">Update cart</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-row">
+        <span>Subtotal (<%= items.length %> item<%= items.length !== 1 ? 's' : '' %>)</span>
+        <span class="summary-value" id="cart-subtotal">$<%= subtotal %></span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span class="summary-value">Calculated at checkout</span>
+      </div>
+      <div class="summary-row total">
+        <span>Estimated Total</span>
+        <span class="summary-value">$<%= subtotal %></span>
+      </div>
+
+      <a href="/checkout" class="btn btn-checkout btn-full" style="display:block;text-align:center;margin-top:16px">Checkout</a>
+      <div style="margin-top:12px;text-align:center">
+        <a href="/search" style="font-size:.85rem;color:#6B7280">Continue shopping</a>
+      </div>
+    </div>
+  </div>
+
+  <% } %>
+</div>
+
+<%- include('layout-bottom') %>

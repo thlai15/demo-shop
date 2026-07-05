@@ -1,0 +1,84 @@
+<%- include('layout-top') %>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="/">Home</a> &rsaquo;
+    <a href="/search?q=<%= encodeURIComponent(product.category) %>"><%= product.category %></a> &rsaquo;
+    <span><%= product.name %></span>
+  </div>
+
+  <div class="product-detail">
+    <div>
+      <div class="product-swatch product-detail-swatch" style="background:<%= product.color %>; font-size:4rem; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.7); font-weight:700;">
+        <%= product.name.charAt(0) %>
+      </div>
+    </div>
+
+    <div>
+      <div class="product-card-category"><%= product.category %></div>
+      <h1 class="product-title"><%= product.name %></h1>
+      <div class="product-price-large">$<%= product.price.toFixed(2) %></div>
+      <p class="product-desc"><%= product.description %></p>
+
+      <form action="/cart/add" method="post">
+        <input type="hidden" name="productId" value="<%= product.id %>">
+        <input type="hidden" name="returnUrl" value="/product/<%= product.id %>">
+
+        <div class="product-form-row">
+          <label for="size-select">Size</label>
+          <select id="size-select" name="size" class="size-select">
+            <% product.sizes.forEach(s => { %>
+            <option value="<%= s %>"><%= s %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="product-form-row">
+          <label for="qty-input">Quantity</label>
+          <input id="qty-input" name="quantity" type="number" class="qty-input" value="1" min="1" max="10">
+        </div>
+
+        <button type="submit" class="btn btn-accent btn-lg btn-full">Add to cart</button>
+      </form>
+
+      <div style="margin-top:16px">
+        <% product.tags.forEach(t => { %>
+        <a href="/search?q=<%= t %>" class="tag"><%= t %></a>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+
+  <% if (related.length > 0) { %>
+  <h2 class="section-title" style="margin-top:40px">Related Products</h2>
+  <div class="product-grid">
+    <% related.forEach(p => { %>
+    <div class="product-card">
+      <a href="/product/<%= p.id %>">
+        <div class="product-swatch" style="background:<%= p.color %>"><%= p.name.charAt(0) %></div>
+      </a>
+      <div class="product-card-body">
+        <div class="product-card-category"><%= p.category %></div>
+        <div class="product-card-name"><a href="/product/<%= p.id %>"><%= p.name %></a></div>
+        <div class="product-card-price">$<%= p.price.toFixed(2) %></div>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+  <% } %>
+</div>
+
+<!-- V2: toast notification -->
+<% if (added) { %>
+<div class="toast" id="cartToast" role="status" aria-live="polite">
+  ✓ "<%= product.name %>" added to cart
+</div>
+<script>
+  setTimeout(() => {
+    const t = document.getElementById('cartToast')
+    if (t) { t.style.opacity = '0'; setTimeout(() => t.remove(), 500) }
+  }, 2800)
+</script>
+<% } %>
+
+<%- include('layout-bottom') %>

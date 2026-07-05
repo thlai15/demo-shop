@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Demo Shop</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <a href="/" class="logo">Demo<span>Shop</span></a>
+    <div class="top-links">
+      <a href="/search">All Products</a>
+      <a href="/cart" class="cart-text-link">Shopping cart (<%= cartCount %>)</a>
+    </div>
+  </div>
+  <div class="header-search">
+    <div class="container">
+      <form class="search-form" action="/search" method="get">
+        <input class="search-input" type="text" name="q" placeholder="Search products…" value="<%= typeof query !== 'undefined' ? query : '' %>">
+        <input type="submit" class="btn-search" value="Search">
+      </form>
+    </div>
+  </div>
+  <nav class="main-nav container">
+    <a href="/search?q=clothing">Clothing</a>
+    <a href="/search?q=accessories">Accessories</a>
+    <a href="/search?q=footwear">Footwear</a>
+    <a href="/search?q=jeans">Jeans</a>
+    <a href="/search?q=belt">Belts</a>
+  </nav>
+</header>
+
+<main class="main-content">

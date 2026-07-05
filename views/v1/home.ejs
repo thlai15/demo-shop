@@ -1,0 +1,74 @@
+<%- include('layout-top') %>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Style for Every Season</h1>
+    <p>Discover our curated collection of clothing, accessories, and footwear — all at great prices.</p>
+    <a href="/search" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)">Shop All Products</a>
+  </div>
+</div>
+
+<div class="container">
+  <h2 class="section-title">Featured Products</h2>
+  <div class="product-grid">
+    <% featured.forEach(p => { %>
+    <div class="product-card">
+      <a href="/product/<%= p.id %>">
+        <div class="product-swatch" style="background:<%= p.color %>"><%= p.name.charAt(0) %></div>
+      </a>
+      <div class="product-card-body">
+        <div class="product-card-category"><%= p.category %></div>
+        <div class="product-card-name"><a href="/product/<%= p.id %>"><%= p.name %></a></div>
+        <div class="product-card-price">$<%= p.price.toFixed(2) %></div>
+        <div class="product-card-footer">
+          <form action="/cart/add" method="post">
+            <input type="hidden" name="productId" value="<%= p.id %>">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="returnUrl" value="/">
+            <input type="submit" class="btn-addtocart" value="Add to cart">
+          </form>
+        </div>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+
+  <h2 class="section-title" style="margin-top:36px">New Arrivals</h2>
+  <div class="product-grid">
+    <% newArrivals.forEach(p => { %>
+    <div class="product-card">
+      <a href="/product/<%= p.id %>">
+        <div class="product-swatch" style="background:<%= p.color %>"><%= p.name.charAt(0) %></div>
+      </a>
+      <div class="product-card-body">
+        <div class="product-card-category"><%= p.category %></div>
+        <div class="product-card-name"><a href="/product/<%= p.id %>"><%= p.name %></a></div>
+        <div class="product-card-price">$<%= p.price.toFixed(2) %></div>
+        <div class="product-card-footer">
+          <form action="/cart/add" method="post">
+            <input type="hidden" name="productId" value="<%= p.id %>">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="returnUrl" value="/">
+            <input type="submit" class="btn-addtocart" value="Add to cart">
+          </form>
+        </div>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</div>
+
+<!-- V1: modal dialog after add-to-cart -->
+<% if (typeof added !== 'undefined' && added) { %>
+<div class="modal-overlay" id="addedModal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <h3 id="modal-title">&#10003; "<%= addedName || 'Item' %>" has been added to your shopping cart.</h3>
+    <div class="modal-actions">
+      <a href="/cart" class="btn btn-primary">Go to cart</a>
+      <a href="/" class="btn btn-outline" id="continue-shopping">Continue shopping</a>
+    </div>
+  </div>
+</div>
+<% } %>
+
+<%- include('layout-bottom') %>

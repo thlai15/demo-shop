@@ -1,0 +1,64 @@
+<%- include('layout-top') %>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/cart">Cart</a> &rsaquo; <span>Shipping Method</span>
+  </div>
+
+  <h1 class="section-title">Shipping Method</h1>
+
+  <div class="checkout-steps">
+    <div class="checkout-step done">1. Sign In</div>
+    <div class="checkout-step done">2. Billing</div>
+    <div class="checkout-step done">3. Shipping</div>
+    <div class="checkout-step active">4. Shipping Method</div>
+    <div class="checkout-step">5. Payment</div>
+  </div>
+
+  <div class="checkout-layout">
+    <div class="checkout-card">
+      <h2>Choose a Shipping Method</h2>
+
+      <form action="/checkout/shipping-method" method="post">
+        <label class="shipping-option">
+          <input type="radio" name="shippingMethod" value="standard" checked>
+          <div class="shipping-option-info">
+            <div class="shipping-option-name">Standard Shipping</div>
+            <div class="shipping-option-desc">5–7 business days</div>
+          </div>
+          <div class="shipping-option-price">$4.99</div>
+        </label>
+
+        <label class="shipping-option">
+          <input type="radio" name="shippingMethod" value="express">
+          <div class="shipping-option-info">
+            <div class="shipping-option-name">Express Shipping</div>
+            <div class="shipping-option-desc">2–3 business days</div>
+          </div>
+          <div class="shipping-option-price">$12.99</div>
+        </label>
+
+        <label class="shipping-option">
+          <input type="radio" name="shippingMethod" value="overnight">
+          <div class="shipping-option-info">
+            <div class="shipping-option-name">Overnight</div>
+            <div class="shipping-option-desc">Next business day</div>
+          </div>
+          <div class="shipping-option-price">$24.99</div>
+        </label>
+
+        <div class="form-actions">
+          <a href="/checkout/shipping" class="btn btn-outline">Back</a>
+          <input type="submit" class="btn btn-primary" value="Continue to Payment Method">
+        </div>
+      </form>
+    </div>
+
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <p style="font-size:.85rem;color:#6B7280">Your items are saved in your cart.</p>
+    </div>
+  </div>
+</div>
+
+<%- include('layout-bottom') %>

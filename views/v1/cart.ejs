@@ -1,0 +1,107 @@
+<%- include('layout-top') %>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="/">Home</a> &rsaquo; <span>Shopping Cart</span>
+  </div>
+
+  <h1 class="section-title">Shopping Cart</h1>
+
+  <% if (items.length === 0) { %>
+  <div class="empty-state">
+    <h2>Your cart is empty</h2>
+    <p><a href="/search">Continue shopping</a> to add items.</p>
+  </div>
+  <% } else { %>
+
+  <div class="cart-layout">
+    <div>
+      <form action="/cart/update" method="post">
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% items.forEach(item => { %>
+            <tr>
+              <td>
+                <a class="cart-item-name" href="/product/<%= item.id %>"><%= item.name %></a><br>
+                <span style="font-size:.82rem;color:#6B7280"><%= item.category %></span>
+              </td>
+              <td class="cart-item-price">$<%= item.price.toFixed(2) %></td>
+              <td>
+                <select name="quantities[<%= item.id %>]" class="qty-select">
+                  <% for (let i = 1; i <= 10; i++) { %>
+                  <option value="<%= i %>" <%= item.quantity === i ? 'selected' : '' %>><%= i %></option>
+                  <% } %>
+                </select>
+              </td>
+              <td class="cart-item-total">$<%= item.lineTotal.toFixed(2) %></td>
+              <td>
+                <button type="button" class="cart-remove-btn" onclick="this.closest('tr').querySelector('[data-remove]').click()" title="Remove">&#10005;</button>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <div style="margin-top:12px; display:flex; gap:12px; justify-content:flex-end">
+          <input type="submit" class="btn-update" value="Update cart">
+        </div>
+      </form>
+
+      <!-- hidden remove forms -->
+      <% items.forEach(item => { %>
+      <form action="/cart/remove" method="post" style="display:none">
+        <input type="hidden" name="productId" value="<%= item.id %>">
+        <input type="submit" data-remove value="Remove">
+      </form>
+      <% }) %>
+    </div>
+
+    <!-- order summary -->
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-row">
+        <span>Subtotal (<%= items.length %> item<%= items.length !== 1 ? 's' : '' %>)</span>
+        <span class="summary-value" id="cart-subtotal">$<%= subtotal %></span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span class="summary-value">Calculated at checkout</span>
+      </div>
+      <div class="summary-row total">
+        <span>Estimated Total</span>
+        <span class="summary-value">$<%= subtotal %></span>
+      </div>
+
+      <div class="terms-row">
+        <input type="checkbox" id="terms" name="terms">
+        <label for="terms">I agree to the <a href="#">terms of service</a></label>
+      </div>
+
+      <a href="/checkout" class="btn btn-checkout btn-full" style="display:block;text-align:center;margin-top:4px">Checkout</a>
+      <div style="margin-top:12px;text-align:center">
+        <a href="/search" style="font-size:.85rem;color:#6B7280">Continue shopping</a>
+      </div>
+    </div>
+  </div>
+
+  <% } %>
+</div>
+
+<script>
+// Wire up remove buttons to their hidden forms
+document.querySelectorAll('.cart-remove-btn').forEach((btn, i) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('form [data-remove]')[i]?.closest('form').submit()
+  })
+})
+</script>
+
+<%- include('layout-bottom') %>

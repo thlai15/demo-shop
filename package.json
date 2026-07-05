@@ -1,0 +1,16 @@
+{
+  "name": "demo-shop",
+  "version": "1.0.0",
+  "description": "Lightweight demo e-commerce shop for Pliant self-healing tests",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "v1": "SHOP_VERSION=1 node server.js",
+    "v2": "SHOP_VERSION=2 node server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0"
+  }
+}

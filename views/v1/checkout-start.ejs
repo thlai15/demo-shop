@@ -1,0 +1,61 @@
+<%- include('layout-top') %>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/cart">Cart</a> &rsaquo; <span>Checkout</span>
+  </div>
+
+  <h1 class="section-title">Checkout</h1>
+
+  <div class="checkout-steps">
+    <div class="checkout-step active">1. Sign In / Guest</div>
+    <div class="checkout-step">2. Billing</div>
+    <div class="checkout-step">3. Shipping</div>
+    <div class="checkout-step">4. Shipping Method</div>
+    <div class="checkout-step">5. Payment</div>
+  </div>
+
+  <div style="max-width:600px">
+    <div class="checkout-card">
+      <h2>Sign In or Continue as Guest</h2>
+
+      <div class="checkout-options">
+        <div class="checkout-option-card">
+          <h3>Returning Customer</h3>
+          <p>Sign in to your account for faster checkout and order history.</p>
+          <div class="form-group" style="margin-bottom:12px">
+            <label class="form-label" for="login-email">Email</label>
+            <input id="login-email" type="email" class="form-input" placeholder="your@email.com">
+          </div>
+          <div class="form-group" style="margin-bottom:16px">
+            <label class="form-label" for="login-password">Password</label>
+            <input id="login-password" type="password" class="form-input" placeholder="••••••••">
+          </div>
+          <input type="submit" class="btn btn-primary" value="Sign In">
+        </div>
+
+        <div class="divider-or">or</div>
+
+        <div class="checkout-option-card">
+          <h3>Guest Checkout</h3>
+          <p>No account needed. You can create one after placing your order.</p>
+          <form action="/checkout/guest" method="post">
+            <div class="form-group" style="margin-bottom:8px">
+              <label class="radio-option">
+                <input type="radio" name="checkout_type" value="guest" checked>
+                Check out as a guest
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="checkout_type" value="register">
+                Check out and create an account
+              </label>
+            </div>
+            <input type="submit" class="btn btn-accent" value="Continue">
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('layout-bottom') %>

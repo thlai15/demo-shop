@@ -1,0 +1,64 @@
+<%- include('layout-top') %>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/cart">Cart</a> &rsaquo; <span>Payment Method</span>
+  </div>
+
+  <h1 class="section-title">Payment Method</h1>
+
+  <div class="checkout-steps">
+    <div class="checkout-step done">1. Sign In</div>
+    <div class="checkout-step done">2. Billing</div>
+    <div class="checkout-step done">3. Shipping</div>
+    <div class="checkout-step done">4. Shipping Method</div>
+    <div class="checkout-step active">5. Payment</div>
+  </div>
+
+  <div class="checkout-layout">
+    <div class="checkout-card">
+      <h2>Choose a Payment Method</h2>
+
+      <form action="/checkout/payment-method" method="post">
+        <label class="payment-option">
+          <input type="radio" name="paymentMethod" value="card" checked>
+          <span class="payment-icon">💳</span>
+          <div>
+            <div style="font-weight:600">Credit / Debit Card</div>
+            <div style="font-size:.82rem;color:#6B7280">Visa, Mastercard, Amex</div>
+          </div>
+        </label>
+
+        <label class="payment-option">
+          <input type="radio" name="paymentMethod" value="paypal">
+          <span class="payment-icon">🅿</span>
+          <div>
+            <div style="font-weight:600">PayPal</div>
+            <div style="font-size:.82rem;color:#6B7280">You will be redirected to PayPal</div>
+          </div>
+        </label>
+
+        <label class="payment-option">
+          <input type="radio" name="paymentMethod" value="purchaseOrder">
+          <span class="payment-icon">📄</span>
+          <div>
+            <div style="font-weight:600">Purchase Order</div>
+            <div style="font-size:.82rem;color:#6B7280">For business accounts</div>
+          </div>
+        </label>
+
+        <div class="form-actions">
+          <a href="/checkout/shipping-method" class="btn btn-outline">Back</a>
+          <input type="submit" class="btn btn-primary" value="Continue">
+        </div>
+      </form>
+    </div>
+
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <p style="font-size:.85rem;color:#6B7280">Your items are saved in your cart.</p>
+    </div>
+  </div>
+</div>
+
+<%- include('layout-bottom') %>

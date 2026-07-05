@@ -1,0 +1,57 @@
+<%- include('layout-top') %>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="/">Home</a> &rsaquo; <a href="/cart">Cart</a> &rsaquo; <span>Shipping Address</span>
+  </div>
+
+  <h1 class="section-title">Shipping Address</h1>
+
+  <div class="checkout-steps">
+    <div class="checkout-step done">1. Guest</div>
+    <div class="checkout-step done">2. Billing</div>
+    <div class="checkout-step active">3. Shipping</div>
+    <div class="checkout-step">4. Shipping Method</div>
+    <div class="checkout-step">5. Payment</div>
+  </div>
+
+  <div class="checkout-layout">
+    <div class="checkout-card">
+      <h2>Shipping Address</h2>
+
+      <form action="/checkout/shipping" method="post">
+        <div class="form-group" style="margin-bottom:20px">
+          <label class="radio-option">
+            <input type="radio" name="shipToBilling" value="1" checked>
+            Same as billing address
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="shipToBilling" value="0">
+            Ship to a different address
+          </label>
+        </div>
+
+        <div style="background:#F3F4F6;border:1px solid #E5E7EB;border-radius:6px;padding:16px;margin-bottom:20px">
+          <div style="font-weight:600"><%= billing.firstName %> <%= billing.lastName %></div>
+          <div style="font-size:.9rem;color:#6B7280;margin-top:4px">
+            <%= billing.address %><br>
+            <%= billing.city %>, <%= billing.state %> <%= billing.zip %><br>
+            <%= billing.country %>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a href="/checkout/billing" class="btn btn-outline">Back</a>
+          <button type="submit" class="btn btn-primary">Continue to Shipping Method</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <p style="font-size:.85rem;color:#6B7280">Your items are saved in your cart.</p>
+    </div>
+  </div>
+</div>
+
+<%- include('layout-bottom') %>
